@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to an array</title>
+</head>
+<body>
+    <h1>Add to an Array</h1>
+
+  <input type="text" id="valueInput" placeholder="Type a value">
+  <button id="addBtn">Add</button>
+  <button id="displayBtn">Display</button>
+
+  <p id="message"></p>
+  <pre id="list"></pre>
+
+</body>
+
+<script>
+    let valueInput = document.querySelector("#valueInput");
+    let addBtn     = document.querySelector("#addBtn");
+    let displayBtn = document.querySelector("#displayBtn");
+    let message    = document.querySelector("#message");
+    let list       = document.querySelector("#list");
+
+    let items = [];   
+
+    function addItem() {
+      let value = valueInput.value.trim();
+      message.classList.remove("error");
+
+      if (value === "") {
+        message.textContent = "Please type a value first.";
+        message.classList.add("error");
+        return;
+      }
+
+      items.push(value);  
+
+      message.textContent = '"' + value + '" added. The array has ' + items.length + " item(s).";
+      valueInput.value = "";   
+      valueInput.focus();      
+    }
+
+    function displayItems() {
+      if (items.length === 0) {
+        list.textContent = "The array is empty.";
+        return;
+      }
+
+      let text = "";
+      for (let i = 0; i < items.length; i++) {
+        text = text + "Element " + i + " = " + items[i] + "\n";
+      }
+      list.textContent = text;
+    }
+
+    addBtn.addEventListener("click", addItem);
+    displayBtn.addEventListener("click", displayItems);
+
+    
+    valueInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") addItem();
+    });
+  </script>
+</html>
