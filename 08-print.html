@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Introduction to JavaScript</h1>
+
+  <p>
+    JavaScript is the programming language of the web. Together with HTML and CSS,
+    it is one of the three core technologies used to build websites. HTML gives a
+    page its structure, CSS gives it style, and JavaScript makes it interactive.
+  </p>
+  <p>
+    With JavaScript we can respond to clicks, read what users type into forms,
+    change the content of the page without reloading it, and even print the page,
+    which is exactly what the button below does.
+  </p>
+
+  <button id="printBtn">Print this page</button>
+  <p id="status"></p>
+
+  <script>
+    let printBtn = document.querySelector("#printBtn");
+    let status   = document.querySelector("#status");
+
+    function printPage() {
+      window.print();   // opens the browser's print window
+    }
+
+    printBtn.addEventListener("click", printPage);
+
+    
+    window.addEventListener("afterprint", function () {
+      status.textContent = "Print window closed.";
+    });
+  </script>
+</body>
+</html>
