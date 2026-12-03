@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 7 – Star Triangle</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 60px auto; max-width: 600px; }
+    input { padding: 6px 10px; margin-right: 12px; width: 70px; border: 1px solid #aab; border-radius: 4px; }
+    button {
+      background: #111827; color: white; border: none;
+      padding: 7px 16px; border-radius: 4px; font-weight: bold; cursor: pointer;
+    }
+    #triangle {
+      font-family: monospace;     
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>Star Triangle</h1>
+
+  <form id="triangleForm">
+    <label for="rows">Rows:</label>
+    <input type="number" id="rows" min="1" max="50">
+    <button type="submit">Draw</button>
+  </form>
+
+  <pre id="triangle"></pre>
+
+  <script>
+    let form      = document.querySelector("#triangleForm");
+    let rowsInput = document.querySelector("#rows");
+    let output    = document.querySelector("#triangle");
+
+    function drawTriangle(event) {
+      event.preventDefault();
+
+      let rows = Number(rowsInput.value);
+      output.classList.remove("error");
+
+     
+      if (!Number.isInteger(rows) || rows < 1 || rows > 20) {
+        output.textContent = "Please enter a whole number from 1 to 20.";
+        output.classList.add("error");
+        return;
+      }
+
+      let shape = "";
+
+      for (let i = 1; i <= rows; i++) {       
+        for (let j = 1; j <= i; j++) {        
+          shape = shape + "*";
+        }
+        shape = shape + "\n";                
+      }
+
+      output.textContent = shape;
+    }
+
+    form.addEventListener("submit", drawTriangle);
+  </script>
+</body>
+</html>
