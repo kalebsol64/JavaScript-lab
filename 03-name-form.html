@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Name Form</h1>
+    <form id="nameform">
+      <label for="first">First name:</label>
+      <input type="text" id="first" />
+
+      <label for="last">Last name:</label>
+      <input type="text" id="last" />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="greeting"></p>
+
+    <script>
+      let form = document.querySelector("#nameform");
+      let greeting = document.querySelector("#greeting");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        let firstName = document.querySelector("#first").value;
+        let lastName = document.querySelector("#last").value;
+        greeting.textContent = `Hello, ${firstName} ${lastName}!`;
+
+        if (firstName === "" || lastName === "") {
+          greeting.textContent = "Please enter both your first and last name.";
+        } else {
+          greeting.textContent = `Hello, ${firstName} ${lastName}!`;
+        }
+        greeting.textContent = "Hello, " + firstName + " " + lastName + "!";
+      });
+
+      form.addEventListener("submit", showGreeting);
+    </script>
+  </body>
+</html>
