@@ -17,7 +17,11 @@
         count++;
         let countParagraph = document.querySelector("#count");
         countParagraph.textContent = count;
+
+       let fontSize = 16 + count * 2; // Increase font size by 2px for each click
+       countParagraph.style.fontSize = fontSize + "px";
     }
+     btn.addEventListener("click", updateCount);
    
     //      - sets the font size based on the count
 
