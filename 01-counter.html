@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercise 1 – Click Counter</title>
+</head>
+<body>
+  <h1>Click Counter</h1>
+  <button id="btn">Click me</button>
+  <p id="count">0</p>
+
+  <script>
+    let btn = document.querySelector("#btn");
+    let count = 0;
+ 
+    function updateCount() {
+        count++;
+        let countParagraph = document.querySelector("#count");
+        countParagraph.textContent = count;
+    }
+   
+    //      - sets the font size based on the count
+
+    // 4. Connect the function to the button's "click" event
+  </script>
+</body>
+</html>
