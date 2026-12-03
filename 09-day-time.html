@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day and Time</title>
+
+</head>
+<body>
+     <h1>Day and Time</h1>
+
+  <p><strong>Today is:</strong> <span id="day"></span></p>
+  <p><strong>Current time is:</strong> <span id="time"></span></p>
+
+  <script>
+    let dayEl  = document.querySelector("#day");
+    let timeEl = document.querySelector("#time");
+
+    let dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday",
+                      "Thursday", "Friday", "Saturday"];
+
+    
+    function twoDigits(number) {
+      return String(number).padStart(2, "0");
+    }
+
+    function showDayAndTime() {
+      let now = new Date();                 
+
+      // ----- Day -----
+      let dayName = dayNames[now.getDay()]; 
+      dayEl.textContent = dayName + ".";
+
+      // ----- Time -----
+      let hour = now.getHours();             
+      let minutes = now.getMinutes();
+      let seconds = now.getSeconds();
+
+      let ampm = hour >= 12 ? "PM" : "AM";
+      hour = hour % 12;                       
+      if (hour === 0) hour = 12;            
+
+      timeEl.textContent = hour + " " + ampm + " : " +
+                           twoDigits(minutes) + " : " + twoDigits(seconds);
+    }
+
+    showDayAndTime();                   
+    setInterval(showDayAndTime, 1000);  
+  </script>
+</body>
+</html>
