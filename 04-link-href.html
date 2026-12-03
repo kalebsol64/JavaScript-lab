@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>link reader</title>
+</head>
+<body>
+    <h1>Read a link</h1>
+    <a id="colledgelink" href="https://www.act.edu.et" target="_blank">Visit ACT</a>
+    <button id="showbtn">Show href</button>
+
+    <p id="output"></p>
+
+    <script>
+        let showbtn = document.querySelector("#showbtn");
+        let output = document.querySelector("#output");
+        let colledgelink = document.querySelector("#colledgelink");
+
+        function showHref() {
+            output.textContent = colledgelink.href;
+        }
+
+        showbtn.addEventListener("click", showHref);
+    </script>
+</body>
+</html>
